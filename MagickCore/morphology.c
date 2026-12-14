@@ -2701,8 +2701,7 @@ static ssize_t MorphologyPrimitive(const Image *image,Image *morphology_image,
             double
               alpha,
               gamma,
-              pixel,
-              product;
+              pixel;
 
             PixelChannel
               channel;
@@ -2745,8 +2744,7 @@ static ssize_t MorphologyPrimitive(const Image *image,Image *morphology_image,
               {
                 if (!IsNaN(*k))
                   {
-                    product=(*k)*(double) pixels[i];
-                    pixel+=product;
+                    pixel+=(*k)*(double) pixels[i];
                     count++;
                   }
                 k--;
@@ -2761,10 +2759,8 @@ static ssize_t MorphologyPrimitive(const Image *image,Image *morphology_image,
                     {
                       alpha=(double) (QuantumScale*(double)
                         GetPixelAlpha(image,pixels));
-                      product=alpha*(*k);
-                      gamma+=product;
-                      product*=(double) pixels[i];
-                      pixel+=product;
+                      pixel+=alpha*(*k)*(double) pixels[i];
+                      gamma+=alpha*(*k);
                       count++;
                     }
                   k--;
@@ -2857,8 +2853,7 @@ static ssize_t MorphologyPrimitive(const Image *image,Image *morphology_image,
           intensity,
           maximum,
           minimum,
-          pixel,
-          product;
+          pixel;
 
         PixelChannel
           channel;
@@ -2949,10 +2944,7 @@ static ssize_t MorphologyPrimitive(const Image *image,Image *morphology_image,
                   for (u=0; u < (ssize_t) kernel->width; u++)
                   {
                     if (!IsNaN(*k))
-                      {
-                        product=(*k)*(double) pixels[i];
-                        pixel+=product;
-                      }
+                      pixel+=(*k)*(double) pixels[i];
                     k--;
                     pixels+=(ptrdiff_t) GetPixelChannels(image);
                   }
@@ -2972,10 +2964,8 @@ static ssize_t MorphologyPrimitive(const Image *image,Image *morphology_image,
                   {
                     alpha=(double) (QuantumScale*(double)
                       GetPixelAlpha(image,pixels));
-                    product=alpha*(*k);
-                    gamma+=product;
-                    product*=(double) pixels[i];
-                    pixel+=product;
+                    pixel+=alpha*(*k)*(double) pixels[i];
+                    gamma+=alpha*(*k);
                   }
                 k--;
                 pixels+=(ptrdiff_t) GetPixelChannels(image);
